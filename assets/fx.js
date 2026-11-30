@@ -167,7 +167,7 @@
         var b = document.createElement('a'); b.className = 'btn btn-wa'; b.target = '_blank'; b.rel = 'noopener';
         b.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(a.dataset.txt);
         var label = a.textContent.trim();
-        if (!/Telegram/.test(label)) { label += ru ? ' через Telegram' : tr(' via Telegram'); a.innerHTML = tgIco + ' ' + label; }
+        if (!a.dataset.plain && !/Telegram/.test(label)) { label += ru ? ' через Telegram' : tr(' via Telegram'); a.innerHTML = tgIco + ' ' + label; }
         b.innerHTML = ico + ' ' + label.replace('Telegram', 'WhatsApp'); a.after(b);
       }
     });
