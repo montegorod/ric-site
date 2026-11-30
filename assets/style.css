@@ -405,3 +405,5 @@ a.card.tool{border-color:rgba(0,210,106,.45)}
 @media (max-width:1240px) and (min-width:961px){html:not([lang=ru]):not([lang=en]) .menu{gap:12px;font-size:13.5px}}
 [dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{line-height:1.35}
 html:not([lang=ru]):not([lang=en]) h1{hyphens:auto;overflow-wrap:break-word}
+
+.lbl-s{display:none}@media (max-width:600px){.lbl-l{display:none}.lbl-s{display:inline}}

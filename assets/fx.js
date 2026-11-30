@@ -168,7 +168,12 @@
         b.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(a.dataset.txt);
         var label = a.textContent.trim();
         if (!a.dataset.plain && !/Telegram/.test(label)) { label += ru ? ' через Telegram' : tr(' via Telegram'); a.innerHTML = tgIco + ' ' + label; }
-        b.innerHTML = ico + ' ' + label.replace('Telegram', 'WhatsApp'); a.after(b);
+        if (a.dataset.short) {  // телефон: короткая подпись (Игорь 30.11), компьютер: полная
+          var sh = a.dataset.short, two = function (l, s) { return '<span class="lbl-l">' + l + '</span><span class="lbl-s">' + s + '</span>'; };
+          a.innerHTML = tgIco + ' ' + two(label, sh);
+          b.innerHTML = ico + ' ' + two(label.replace('Telegram', 'WhatsApp'), sh.replace('Telegram', 'WhatsApp'));
+        } else b.innerHTML = ico + ' ' + label.replace('Telegram', 'WhatsApp');
+        a.after(b);
       }
     });
     document.querySelectorAll('a[href="https://wa.me/' + wa + '"]').forEach(function (a) { a.href = waHref; });
