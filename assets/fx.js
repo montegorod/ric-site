@@ -183,7 +183,7 @@
   var outClick = function (e) {  // левый клик и клик колёсиком (открыть в новой вкладке)
     var a = e.target.closest && e.target.closest('a[href^="http"]');
     if (!a || a.dataset.menu) return;                                  // кнопка шапки «Написать» — только меню
-    if (e.type === 'click' && mon && a.href.indexOf(mon) === 0 && !a.dataset.ok) return;  // мониторинг: один раз, на «Понятно, открыть» (колёсиком — сразу)
+    if (e.type === 'click' && mon && (a.href.indexOf(mon) === 0 || (B.dataset.mfb && a.href.indexOf(B.dataset.mfb) === 0)) && !a.dataset.ok) return;  // мониторинг: один раз, на «Понятно, открыть» (колёсиком — сразу)
     // ссылки-приглашения в каналы (t.me/+…, с 26.11.2026): в событии имя канала, а не код, — «click: tg RICforex (invite site) | …»
     var to = a.dataset.tg ? 'tg ' + a.dataset.tg + ' (invite site)' : a.href.split('?')[0].replace(/^https?:\/\//, '');
     gcEv('click: ' + to + ' | ' + P + (a.dataset.from ? ' | ' + a.dataset.from : ''), a.textContent.trim());
@@ -207,23 +207,29 @@
     [50, 90].forEach(function (m) { if (p >= m / 100 && !depth[m]) { depth[m] = 1; gcEv('scroll ' + m + '% | ' + P); } });
   }, { passive: true });
   // Окно перед переходом на живой мониторинг: что именно там показано
+  var mfb = B.dataset.mfb;  // Myfxbook (01.12.2026): то же окно, что и у мониторинга
   if (mon) document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="' + mon + '"]');
+    var a = e.target.closest && e.target.closest('a[href^="' + mon + '"]' + (mfb ? ', a[href^="' + mfb + '"]' : ''));
     if (!a || a.dataset.ok) return;
+    var isM = !!(mfb && a.href.indexOf(mfb) === 0);
     e.preventDefault();
     gcEv('popup: monitor-note | ' + P);  // показ окна; переход — «click: fxmonitor.online/… | monitor-note»
     var br = B.dataset.monBroker, since = B.dataset.monSince;
     var w = document.createElement('div'); w.className = 'exit';
     w.innerHTML = '<div class="exit-box"><button class="exit-x" aria-label="close">×</button>' +
       '<div class="kicker">' + (ru ? 'Обратите внимание' : tr('Please note')) + '</div>' +
-      '<h3>' + (ru ? 'Что показывает мониторинг' : tr('What the monitor shows')) + '</h3>' +
-      '<p style="color:var(--muted);margin-bottom:12px">' + (ru
+      '<h3>' + (isM ? (ru ? 'Что показывает Myfxbook' : tr('What Myfxbook shows')) : (ru ? 'Что показывает мониторинг' : tr('What the monitor shows'))) + '</h3>' +
+      '<p style="color:var(--muted);margin-bottom:12px">' + (isM ? (ru
+        ? 'Статистика на Myfxbook — это <b style="color:var(--text)">последняя версия SmartStrike</b> после всех обновлений, на одном счёте у брокера <b style="color:var(--text)">' + br + '</b>, с <b style="color:var(--text)">' + since + '</b>.'
+        : tr('Myfxbook shows <b>the latest version of SmartStrike</b> after all updates, on one account with <b>{broker}</b>, since <b>{date}</b>.').replace(/<b>/g, '<b style="color:var(--text)">').replace('{broker}', br).replace('{date}', since)) : ru
         ? 'Живой мониторинг показывает <b style="color:var(--text)">последнюю версию SmartStrike</b> после всех обновлений, на одном счёте у брокера <b style="color:var(--text)">' + br + '</b>, с <b style="color:var(--text)">' + since + '</b>.'
         : tr('The live monitor shows <b>the latest version of SmartStrike</b> after all updates, on one account with <b>{broker}</b>, since <b>{date}</b>.').replace(/<b>/g, '<b style="color:var(--text)">').replace('{broker}', br).replace('{date}', since)) + '</p>' +
-      '<p style="color:var(--muted);margin-bottom:20px">' + (ru
+      '<p style="color:var(--muted);margin-bottom:20px">' + (isM ? (ru
+        ? 'Помесячные результаты на сайте — история стратегии за всё время, поэтому цифры на Myfxbook могут отличаться.'
+        : tr('The monthly results on this site are the strategy history over the whole period, so the Myfxbook figures may differ.')) : ru
         ? 'Помесячные результаты на сайте — история стратегии за всё время, поэтому цифры на мониторинге могут немного отличаться.'
         : tr('The monthly results on this site are the strategy history over the whole period, so the monitor figures may differ slightly.')) + '</p>' +
-      '<a class="btn btn-green" style="width:100%;justify-content:center" href="' + a.href + '" target="_blank" rel="noopener" data-from="monitor-note">' + (ru ? 'Понятно, открыть мониторинг' : tr('Got it, open the monitor')) + '</a></div>';
+      '<a class="btn btn-green" style="width:100%;justify-content:center" href="' + a.href + '" target="_blank" rel="noopener" data-from="monitor-note">' + (isM ? (ru ? 'Понятно, открыть Myfxbook' : tr('Got it, open Myfxbook')) : ru ? 'Понятно, открыть мониторинг' : tr('Got it, open the monitor')) + '</a></div>';
     B.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
     function close() { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 300); }
     w.querySelector('.exit-x').onclick = close; w.onclick = function (ev) { if (ev.target === w) close(); };
