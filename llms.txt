@@ -5,7 +5,7 @@
 ## Main pages
 - [Home (EN)](https://ricforex.com/en/index.html) · [Главная (RU)](https://ricforex.com/ru/index.html)
 - [SmartStrike: how gold copy trading works, terms, risk models](https://ricforex.com/en/smartstrike.html) · [RU](https://ricforex.com/ru/smartstrike.html)
-- [Monthly results and live account monitor](https://ricforex.com/en/results.html) · [RU](https://ricforex.com/ru/results.html)
+- [Monthly results and Myfxbook account stats](https://ricforex.com/en/results.html) · [RU](https://ricforex.com/ru/results.html)
 - [Client reviews since 2022](https://ricforex.com/en/reviews.html) · [RU](https://ricforex.com/ru/reviews.html)
 - [Free gold (XAUUSD) signals on Telegram](https://ricforex.com/en/signals.html) · [RU](https://ricforex.com/ru/signals.html)
 - [Live forex news high-risk windows](https://ricforex.com/en/radar.html) · [RU](https://ricforex.com/ru/radar.html)

@@ -83,7 +83,6 @@
   var tr = function (s) { return (window.RIC_I18N || {})[s] || s; };
   var page = B.dataset.page || (document.title.split('—')[0] || '').trim() || P;  // короткое имя страницы (data-page из build.py)
   if (/^Reliable/.test(page)) page = ru ? 'Главная' : tr('Home');
-  var mon = B.dataset.mon;
 
   // 0. Откуда пришёл (первое касание, 26.11.2026): метки utm_source/utm_campaign или известный referrer.
   // Запоминается на 30 дней (localStorage ric_ft) и дописывается ко ВСЕМ событиям: «click: t.me/ricfxa | /ru/results.html [src=tg-ru/results-20261126]».
@@ -183,7 +182,7 @@
   var outClick = function (e) {  // левый клик и клик колёсиком (открыть в новой вкладке)
     var a = e.target.closest && e.target.closest('a[href^="http"]');
     if (!a || a.dataset.menu) return;                                  // кнопка шапки «Написать» — только меню
-    if (e.type === 'click' && mon && (a.href.indexOf(mon) === 0 || (B.dataset.mfb && a.href.indexOf(B.dataset.mfb) === 0)) && !a.dataset.ok) return;  // мониторинг: один раз, на «Понятно, открыть» (колёсиком — сразу)
+    if (e.type === 'click' && B.dataset.mfb && a.href.indexOf(B.dataset.mfb) === 0 && !a.dataset.ok) return;  // Myfxbook: один раз, на «Понятно, открыть» (колёсиком — сразу)
     // ссылки-приглашения в каналы (t.me/+…, с 26.11.2026): в событии имя канала, а не код, — «click: tg RICforex (invite site) | …»
     var to = a.dataset.tg ? 'tg ' + a.dataset.tg + ' (invite site)' : a.href.split('?')[0].replace(/^https?:\/\//, '');
     gcEv('click: ' + to + ' | ' + P + (a.dataset.from ? ' | ' + a.dataset.from : ''), a.textContent.trim());
@@ -206,26 +205,25 @@
     var h = document.documentElement, p = (h.scrollTop + innerHeight) / h.scrollHeight;
     [50, 90].forEach(function (m) { if (p >= m / 100 && !depth[m]) { depth[m] = 1; gcEv('scroll ' + m + '% | ' + P); } });
   }, { passive: true });
-  // Окно перед переходом на живой мониторинг: что именно там показано
-  var mfb = B.dataset.mfb;  // Myfxbook (01.12.2026): то же окно, что и у мониторинга
-  if (mon) document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="' + mon + '"]' + (mfb ? ', a[href^="' + mfb + '"]' : ''));
+  // Окно перед переходом на Myfxbook: с какой даты там история (01.12.2026: публичный мониторинг FXmonitor убран, остался Myfxbook)
+  var mfb = B.dataset.mfb;
+  if (mfb) document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="' + mfb + '"]');
     if (!a || a.dataset.ok) return;
-    var isM = !!(mfb && a.href.indexOf(mfb) === 0);
     e.preventDefault();
-    gcEv('popup: monitor-note | ' + P);  // показ окна; переход — «click: fxmonitor.online/… | monitor-note»
+    gcEv('popup: monitor-note | ' + P);  // показ окна; переход — «click: www.myfxbook.com/… | monitor-note»
     var br = B.dataset.monBroker, since = B.dataset.monSince;
     var w = document.createElement('div'); w.className = 'exit';
     w.innerHTML = '<div class="exit-box"><button class="exit-x" aria-label="close">×</button>' +
       '<div class="kicker">' + (ru ? 'Обратите внимание' : tr('Please note')) + '</div>' +
-      '<h3>' + (isM ? (ru ? 'Что показывает Myfxbook' : tr('What Myfxbook shows')) : (ru ? 'Что показывает мониторинг' : tr('What the monitor shows'))) + '</h3>' +
+      '<h3>' + (ru ? 'Что показывает Myfxbook' : tr('What Myfxbook shows')) + '</h3>' +
       '<p style="color:var(--muted);margin-bottom:12px">' + (ru
-        ? '<b style="color:var(--text)">' + since + '</b> мы перешли на нового брокера — <b style="color:var(--text)">' + br + '</b>, ради лучших условий торговли. Поэтому ' + (isM ? 'на Myfxbook' : 'на живом мониторинге') + ' история счёта начинается с <b style="color:var(--text)">' + since + '</b>.'
-        : (isM ? tr('On <b>{date}</b> we moved to a new broker, <b>{broker}</b>, for better trading conditions. That is why the account history on Myfxbook starts on <b>{date}</b>.') : tr('On <b>{date}</b> we moved to a new broker, <b>{broker}</b>, for better trading conditions. That is why the account history on the live monitor starts on <b>{date}</b>.')).replace(/<b>/g, '<b style="color:var(--text)">').replace('{broker}', br).replace(/\{date\}/g, since)) + '</p>' +
+        ? '<b style="color:var(--text)">' + since + '</b> мы перешли на нового брокера — <b style="color:var(--text)">' + br + '</b>, ради лучших условий торговли. Поэтому на Myfxbook история счёта начинается с <b style="color:var(--text)">' + since + '</b>.'
+        : tr('On <b>{date}</b> we moved to a new broker, <b>{broker}</b>, for better trading conditions. That is why the account history on Myfxbook starts on <b>{date}</b>.').replace(/<b>/g, '<b style="color:var(--text)">').replace('{broker}', br).replace(/\{date\}/g, since)) + '</p>' +
       '<p style="color:var(--muted);margin-bottom:20px">' + (ru
         ? 'Полная история SmartStrike за весь период — в помесячных результатах на сайте: это торговля системы у разных брокеров за всё время работы.'
         : tr('The full SmartStrike history is in the monthly results on this site: the trading of the system with different brokers over its whole lifetime.')) + '</p>' +
-      '<a class="btn btn-green" style="width:100%;justify-content:center" href="' + a.href + '" target="_blank" rel="noopener" data-from="monitor-note">' + (isM ? (ru ? 'Понятно, открыть Myfxbook' : tr('Got it, open Myfxbook')) : ru ? 'Понятно, открыть мониторинг' : tr('Got it, open the monitor')) + '</a></div>';
+      '<a class="btn btn-green" style="width:100%;justify-content:center" href="' + a.href + '" target="_blank" rel="noopener" data-from="monitor-note">' + (ru ? 'Понятно, открыть Myfxbook' : tr('Got it, open Myfxbook')) + '</a></div>';
     B.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
     function close() { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 300); }
     w.querySelector('.exit-x').onclick = close; w.onclick = function (ev) { if (ev.target === w) close(); };
