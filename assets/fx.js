@@ -219,16 +219,12 @@
     w.innerHTML = '<div class="exit-box"><button class="exit-x" aria-label="close">×</button>' +
       '<div class="kicker">' + (ru ? 'Обратите внимание' : tr('Please note')) + '</div>' +
       '<h3>' + (isM ? (ru ? 'Что показывает Myfxbook' : tr('What Myfxbook shows')) : (ru ? 'Что показывает мониторинг' : tr('What the monitor shows'))) + '</h3>' +
-      '<p style="color:var(--muted);margin-bottom:12px">' + (isM ? (ru
-        ? 'Статистика на Myfxbook — это <b style="color:var(--text)">последняя версия SmartStrike</b> после всех обновлений, на одном счёте у брокера <b style="color:var(--text)">' + br + '</b>, с <b style="color:var(--text)">' + since + '</b>.'
-        : tr('Myfxbook shows <b>the latest version of SmartStrike</b> after all updates, on one account with <b>{broker}</b>, since <b>{date}</b>.').replace(/<b>/g, '<b style="color:var(--text)">').replace('{broker}', br).replace('{date}', since)) : ru
-        ? 'Живой мониторинг показывает <b style="color:var(--text)">последнюю версию SmartStrike</b> после всех обновлений, на одном счёте у брокера <b style="color:var(--text)">' + br + '</b>, с <b style="color:var(--text)">' + since + '</b>.'
-        : tr('The live monitor shows <b>the latest version of SmartStrike</b> after all updates, on one account with <b>{broker}</b>, since <b>{date}</b>.').replace(/<b>/g, '<b style="color:var(--text)">').replace('{broker}', br).replace('{date}', since)) + '</p>' +
-      '<p style="color:var(--muted);margin-bottom:20px">' + (isM ? (ru
-        ? 'На Myfxbook — не вся история. Помесячные результаты на сайте — это торговля SmartStrike за всё время, у разных брокеров и с разными настройками. На Myfxbook — только последний её отрезок.'
-        : tr('Myfxbook does not show the full history. The monthly results on this site cover the whole SmartStrike track record, across different brokers and settings. Myfxbook shows only the latest part of it.')) : ru
-        ? 'На мониторинге — не вся история. Помесячные результаты на сайте — это торговля SmartStrike за всё время, у разных брокеров и с разными настройками. На мониторинге — только последний её отрезок.'
-        : tr('The monitor does not show the full history. The monthly results on this site cover the whole SmartStrike track record, across different brokers and settings. The monitor shows only the latest part of it.')) + '</p>' +
+      '<p style="color:var(--muted);margin-bottom:12px">' + (ru
+        ? '<b style="color:var(--text)">' + since + '</b> мы перешли на нового брокера — <b style="color:var(--text)">' + br + '</b>, ради лучших условий торговли. Поэтому ' + (isM ? 'на Myfxbook' : 'на живом мониторинге') + ' история счёта начинается с <b style="color:var(--text)">' + since + '</b>.'
+        : (isM ? tr('On <b>{date}</b> we moved to a new broker, <b>{broker}</b>, for better trading conditions. That is why the account history on Myfxbook starts on <b>{date}</b>.') : tr('On <b>{date}</b> we moved to a new broker, <b>{broker}</b>, for better trading conditions. That is why the account history on the live monitor starts on <b>{date}</b>.')).replace(/<b>/g, '<b style="color:var(--text)">').replace('{broker}', br).replace(/\{date\}/g, since)) + '</p>' +
+      '<p style="color:var(--muted);margin-bottom:20px">' + (ru
+        ? 'Полная история SmartStrike за весь период — в помесячных результатах на сайте: это торговля системы у разных брокеров за всё время работы.'
+        : tr('The full SmartStrike history is in the monthly results on this site: the trading of the system with different brokers over its whole lifetime.')) + '</p>' +
       '<a class="btn btn-green" style="width:100%;justify-content:center" href="' + a.href + '" target="_blank" rel="noopener" data-from="monitor-note">' + (isM ? (ru ? 'Понятно, открыть Myfxbook' : tr('Got it, open Myfxbook')) : ru ? 'Понятно, открыть мониторинг' : tr('Got it, open the monitor')) + '</a></div>';
     B.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
     function close() { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 300); }
