@@ -417,6 +417,6 @@ html:not([lang=ru]):not([lang=en]) h1{hyphens:auto;overflow-wrap:break-word}
 .tp-top .tp-badge{margin:0 0 44px}
 @media(max-width:600px){.tp-badge{font-size:15px;padding:12px 14px;gap:8px 12px;margin-bottom:30px}.tp-name{font-size:17px}.tp-stars svg{width:20px;height:20px}}
 .tp-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;padding:12px 16px;background:#16130a;border-bottom:1px solid rgba(245,179,1,.45);color:var(--text);font-size:18px;position:relative;z-index:2}
-.tp-bar:hover{background:#1e190c}.tp-bar .tp-name{font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:.8px}.tp-bar .tp-stars{gap:4px}.tp-bar .tp-stars svg{width:26px;height:26px}
+.tp-bar:hover{background:#1e190c}.tp-bar .tp-name{font-size:21px;font-weight:800;letter-spacing:.3px}.tp-bar .tp-stars{gap:4px}.tp-bar .tp-stars svg{width:26px;height:26px}
 .tp-bar .tp-txt b{font-size:19px}
 @media(max-width:600px){.tp-bar{font-size:15px;gap:6px 12px;padding:10px}.tp-bar .tp-name{font-size:17px}.tp-bar .tp-stars svg{width:21px;height:21px}.tp-bar .tp-go{display:none}}
