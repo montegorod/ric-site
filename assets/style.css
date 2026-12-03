@@ -407,3 +407,12 @@ a.card.tool{border-color:rgba(0,210,106,.45)}
 html:not([lang=ru]):not([lang=en]) h1{hyphens:auto;overflow-wrap:break-word}
 
 .lbl-s{display:none}@media (max-width:600px){.lbl-l{display:none}.lbl-s{display:inline}}
+/* Trustpilot (03.12): своя плашка, без логотипа и фирменных звёзд Trustpilot */
+.tp-badge{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;width:fit-content;max-width:100%;margin:0 0 40px;padding:14px 22px;border:1.5px solid rgba(245,179,1,.55);border-radius:16px;background:rgba(245,179,1,.08);color:var(--text);font-size:17px;transition:.2s}
+.tp-badge:hover{border-color:#f5b301;background:rgba(245,179,1,.14)}
+.tp-name{font-weight:800;font-size:19px;letter-spacing:.2px}
+.tp-stars{display:inline-flex;gap:3px}.tp-stars svg{width:24px;height:24px}
+.tp-stars .on{fill:#f5b301}.tp-stars .off{fill:none;stroke:#f5b301;stroke-width:1.6}
+.tp-txt b{color:#f5b301}.tp-go{color:var(--green);font-weight:700}
+.tp-top .tp-badge{margin:0 0 44px}
+@media(max-width:600px){.tp-badge{font-size:15px;padding:12px 14px;gap:8px 12px;margin-bottom:30px}.tp-name{font-size:17px}.tp-stars svg{width:20px;height:20px}}
