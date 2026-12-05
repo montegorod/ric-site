@@ -142,7 +142,7 @@
   }
   var code = (B.dataset.code || '99') + srcCode(ft);
   var txt = (ru ? 'Здравствуйте! Пишу с сайта ricforex.com, интересует SmartStrike. '
-                : "Hello! I'm writing from ricforex.com, I'm interested in SmartStrike. ") + code;
+                : "Hello! I found you on ricforex.com and I'm interested in SmartStrike. ") + code;
   var tgIco = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4ZM9 14.2l9.1-7.6c.4-.4-.1-.5-.6-.2l-10 6.3"/></svg>';
   document.querySelectorAll('a[href="https://t.me/ricfxa"]').forEach(function (a) {
     a.dataset.txt = a.dataset.msg ? a.dataset.msg + ' ' + code : txt; a.href += '?text=' + encodeURIComponent(a.dataset.txt);
@@ -222,7 +222,7 @@
         : tr('On <b>{date}</b> we moved to a new broker, <b>{broker}</b>, for better trading conditions. That is why the account history on Myfxbook starts on <b>{date}</b>.').replace(/<b>/g, '<b style="color:var(--text)">').replace('{broker}', br).replace(/\{date\}/g, since)) + '</p>' +
       '<p style="color:var(--muted);margin-bottom:20px">' + (ru
         ? 'Полная история SmartStrike за весь период — в помесячных результатах на сайте: это торговля системы у разных брокеров за всё время работы.'
-        : tr('The full SmartStrike history is in the monthly results on this site: the trading of the system with different brokers over its whole lifetime.')) + '</p>' +
+        : tr('The full history of SmartStrike is in the monthly results on this site: how the system has traded with different brokers since day one.')) + '</p>' +
       '<a class="btn btn-green" style="width:100%;justify-content:center" href="' + a.href + '" target="_blank" rel="noopener" data-from="monitor-note">' + (ru ? 'Понятно, открыть Myfxbook' : tr('Got it, open Myfxbook')) + '</a></div>';
     B.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
     function close() { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 300); }
@@ -242,11 +242,11 @@
     var w = document.createElement('div'); w.className = 'exit';
     w.innerHTML = '<div class="exit-box"><button class="exit-x" aria-label="close">×</button>' +
       '<div class="kicker">' + (ru ? 'Подождите' : tr('Before you go')) + '</div>' +
-      '<h3>' + (ru ? 'Заберите бесплатно' : tr('Take these for free')) + '</h3>' +
+      '<h3>' + (ru ? 'Заберите бесплатно' : tr('Grab these for free')) + '</h3>' +
       '<a class="exit-card" href="' + guide + '" download data-from="exit"><b>📘 ' + (ru ? 'Самоучитель по техническому анализу' : tr('Technical analysis guide')) + '</b><span>' + (ru ? 'Бесплатно, без регистрации. Нажмите, и PDF скачается' : tr('Free, no sign-up. Click and the PDF downloads')) + '</span></a>' +
       // что мы реально даём бесплатно (Игорь, 28.11.2026): самоучитель, 14 дней SmartStrike, 3 дня VIP-сигналов; заявки — нам в Telegram с готовым текстом
-      '<a class="exit-card" href="https://t.me/ricfxa?text=' + encodeURIComponent(ru ? 'Здравствуйте! Пишу с сайта ricforex.com, хочу 14 дней бесплатного теста SmartStrike. ' + code : "Hello! I'm writing from ricforex.com, I'd like a free 14-day SmartStrike trial. " + code) + '" target="_blank" rel="noopener" data-from="exit"><b>⭐ ' + (ru ? 'SmartStrike: 14 дней бесплатно' : tr('SmartStrike: 14 days free')) + '</b><span>' + (ru ? 'Наши сделки копируются на ваш счёт автоматически. Напишите нам, и мы подключим тест' : tr('Our trades are copied to your account automatically. Message us and we will set up the trial')) + '</span></a>' +
-      '<a class="exit-card" href="https://t.me/ricfxa?text=' + encodeURIComponent(ru ? 'Здравствуйте! Пишу с сайта ricforex.com, хочу 3 дня бесплатного демо VIP-сигналов по золоту. ' + code : "Hello! I'm writing from ricforex.com, I'd like a free 3-day trial of VIP gold signals. " + code) + '" target="_blank" rel="noopener" data-from="exit"><b>🥇 ' + (ru ? 'VIP-сигналы по золоту: 3 дня бесплатно' : tr('VIP gold signals: 3 days free')) + '</b><span>' + (ru ? 'Все сигналы по XAUUSD в момент появления. Напишите нам, и мы откроем доступ' : tr('Every XAUUSD signal the moment it appears. Message us and we will open access')) + '</span></a>' +
+      '<a class="exit-card" href="https://t.me/ricfxa?text=' + encodeURIComponent(ru ? 'Здравствуйте! Пишу с сайта ricforex.com, хочу 14 дней бесплатного теста SmartStrike. ' + code : "Hello! I found you on ricforex.com and I'd like a free 14-day SmartStrike trial. " + code) + '" target="_blank" rel="noopener" data-from="exit"><b>⭐ ' + (ru ? 'SmartStrike: 14 дней бесплатно' : tr('SmartStrike: 14 days free')) + '</b><span>' + (ru ? 'Наши сделки копируются на ваш счёт автоматически. Напишите нам, и мы подключим тест' : tr('Our trades are copied to your account automatically. Message us and we will set up your free trial')) + '</span></a>' +
+      '<a class="exit-card" href="https://t.me/ricfxa?text=' + encodeURIComponent(ru ? 'Здравствуйте! Пишу с сайта ricforex.com, хочу 3 дня бесплатного демо VIP-сигналов по золоту. ' + code : "Hello! I found you on ricforex.com and I'd like a free 3-day trial of VIP gold signals. " + code) + '" target="_blank" rel="noopener" data-from="exit"><b>🥇 ' + (ru ? 'VIP-сигналы по золоту: 3 дня бесплатно' : tr('VIP gold signals: 3 days free')) + '</b><span>' + (ru ? 'Все сигналы по XAUUSD в момент появления. Напишите нам, и мы откроем доступ' : tr('Every gold (XAUUSD) signal as soon as it goes out. Message us and we will give you access')) + '</span></a>' +
       '<a class="exit-skip" href="#">' + (ru ? 'Нет, спасибо' : tr('No, thanks')) + '</a></div>';
     B.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
     function close(e) { if (e) e.preventDefault(); w.classList.remove('on'); setTimeout(function () { w.remove(); }, 300); }
