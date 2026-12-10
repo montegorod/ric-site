@@ -120,8 +120,8 @@ export default async function (canvas) {
   }
   scene.add(points(sp, sc, ss));
 
-  const hubTag = tag('SmartStrike', 'hub');
-  const tags = [5, 11, 18].map((i) => ({ i, show: tag(EN ? tx('<i>✓</i>Trade copied') : '<i>✓</i>Сделка скопирована') }));
+  const hubTag = tag('XAUUSD', 'hub');   // 10.12.2026: SmartStrike приостановлен
+  const tags = [];   // 10.12.2026: подписи «Сделка скопирована» убраны вместе со SmartStrike
   const wp = new THREE.Vector3(), normal = new THREE.Vector3(), toCam = new THREE.Vector3();
   const facing = (v) => {
     wp.copy(v); world.localToWorld(wp);

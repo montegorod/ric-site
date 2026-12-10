@@ -1,12 +1,9 @@
 # Reliable Investments Company (ricforex.com)
 
-> Forex and gold (XAUUSD) copy trading. Our team's algorithmic system SmartStrike trades mainly gold; its trades are copied automatically to the client's own broker account (MetaTrader). The money stays in the client's account — we have no access to deposits or withdrawals. Fee: 50% of profit only, charged weekly; after a loss the fee resumes only once the account is back at its previous high. Every trade has a stop-loss. Two risk models. 14-day free demo. Clients from any country, including the USA. Site in Russian, English, Spanish, Portuguese, German, Turkish, Indonesian and Arabic.
+> Gold (XAUUSD) trading signals on Telegram (a free channel and a paid VIP channel with a free 3-day trial), live forex news risk windows, a weekly market digest, a broker rating and a free technical analysis guide. Site in Russian, English, Spanish, Portuguese, German, Turkish, Indonesian and Arabic.
 
 ## Main pages
 - [Home (EN)](https://ricforex.com/en/index.html) · [Главная (RU)](https://ricforex.com/ru/index.html)
-- [SmartStrike: how gold copy trading works, terms, risk models](https://ricforex.com/en/smartstrike.html) · [RU](https://ricforex.com/ru/smartstrike.html)
-- [Monthly results and Myfxbook account stats](https://ricforex.com/en/results.html) · [RU](https://ricforex.com/ru/results.html)
-- [Client reviews since 2022](https://ricforex.com/en/reviews.html) · [RU](https://ricforex.com/ru/reviews.html)
 - [Free gold (XAUUSD) signals on Telegram](https://ricforex.com/en/signals.html) · [RU](https://ricforex.com/ru/signals.html)
 - [Live forex news high-risk windows](https://ricforex.com/en/radar.html) · [RU](https://ricforex.com/ru/radar.html)
 - [Weekly market outlook: gold, dollar, bitcoin](https://ricforex.com/en/digest.html) · [RU](https://ricforex.com/ru/digest.html)

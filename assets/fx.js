@@ -85,7 +85,7 @@
   if (/^Reliable/.test(page)) page = ru ? 'Главная' : tr('Home');
 
   // 0. Откуда пришёл (первое касание, 26.11.2026): метки utm_source/utm_campaign или известный referrer.
-  // Запоминается на 30 дней (localStorage ric_ft) и дописывается ко ВСЕМ событиям: «click: t.me/ricfxa | /ru/results.html [src=tg-ru/results-20261126]».
+  // Запоминается на 30 дней (localStorage ric_ft) и дописывается ко ВСЕМ событиям: «click: t.me/IgorGorodnichii | /ru/results.html [src=tg-ru/results-20261126]».
   // Прямой заход ничего не записывает: без [src] = прямой или неизвестный источник. Расшифровка: research/site-message-codes.md
   var FT = 'ric_ft', ft = null;
   var slug = function (s) { try { s = decodeURIComponent(s.replace(/\+/g, ' ')); } catch (e) {} return String(s).toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40); };
@@ -141,10 +141,10 @@
     return f.k === 'u' ? '91' : '90';
   }
   var code = (B.dataset.code || '99') + srcCode(ft);
-  var txt = (ru ? 'Здравствуйте! Пишу с сайта ricforex.com, интересует SmartStrike. '
-                : "Hello! I found you on ricforex.com and I'm interested in SmartStrike. ") + code;
+  var txt = (ru ? 'Здравствуйте! Пишу с сайта ricforex.com. '
+                : "Hello! I found you on ricforex.com. ") + code;
   var tgIco = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4ZM9 14.2l9.1-7.6c.4-.4-.1-.5-.6-.2l-10 6.3"/></svg>';
-  document.querySelectorAll('a[href="https://t.me/ricfxa"]').forEach(function (a) {
+  document.querySelectorAll('a[href="https://t.me/IgorGorodnichii"]').forEach(function (a) {
     a.dataset.txt = a.dataset.msg ? a.dataset.msg + ' ' + code : txt; a.href += '?text=' + encodeURIComponent(a.dataset.txt);
     if (a.classList.contains('btn') && !a.classList.contains('btn-sm')) a.innerHTML = tgIco + ' ' + a.innerHTML;
   });
@@ -153,7 +153,7 @@
   if (wa) {
     var waHref = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(txt);
     var ico = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>';
-    document.querySelectorAll('a.btn[href^="https://t.me/ricfxa"]').forEach(function (a) {
+    document.querySelectorAll('a.btn[href^="https://t.me/IgorGorodnichii"]').forEach(function (a) {
       if (a.classList.contains('btn-sm')) {
         var m = document.createElement('div'); m.className = 'contact-menu';
         m.innerHTML = '<a href="' + a.href + '" target="_blank" rel="noopener" data-from="menu">' + tgIco + ' Telegram</a><a href="' + waHref + '" target="_blank" rel="noopener" data-from="menu">' + ico + ' WhatsApp</a>';
@@ -205,31 +205,7 @@
     var h = document.documentElement, p = (h.scrollTop + innerHeight) / h.scrollHeight;
     [50, 90].forEach(function (m) { if (p >= m / 100 && !depth[m]) { depth[m] = 1; gcEv('scroll ' + m + '% | ' + P); } });
   }, { passive: true });
-  // Окно перед переходом на Myfxbook: с какой даты там история (01.12.2026: публичный мониторинг FXmonitor убран, остался Myfxbook)
-  var mfb = B.dataset.mfb;
-  if (mfb) document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="' + mfb + '"]');
-    if (!a || a.dataset.ok) return;
-    e.preventDefault();
-    gcEv('popup: monitor-note | ' + P);  // показ окна; переход — «click: www.myfxbook.com/… | monitor-note»
-    var br = B.dataset.monBroker, since = B.dataset.monSince;
-    var w = document.createElement('div'); w.className = 'exit';
-    w.innerHTML = '<div class="exit-box"><button class="exit-x" aria-label="close">×</button>' +
-      '<div class="kicker">' + (ru ? 'Обратите внимание' : tr('Please note')) + '</div>' +
-      '<h3>' + (ru ? 'Что показывает Myfxbook' : tr('What Myfxbook shows')) + '</h3>' +
-      '<p style="color:var(--muted);margin-bottom:12px">' + (ru
-        ? '<b style="color:var(--text)">' + since + '</b> мы перешли на нового брокера — <b style="color:var(--text)">' + br + '</b>, ради лучших условий торговли. Поэтому на Myfxbook история счёта начинается с <b style="color:var(--text)">' + since + '</b>.'
-        : tr('On <b>{date}</b> we moved to a new broker, <b>{broker}</b>, for better trading conditions. That is why the account history on Myfxbook starts on <b>{date}</b>.').replace(/<b>/g, '<b style="color:var(--text)">').replace('{broker}', br).replace(/\{date\}/g, since)) + '</p>' +
-      '<p style="color:var(--muted);margin-bottom:20px">' + (ru
-        ? 'Полная история SmartStrike за весь период — в помесячных результатах на сайте: это торговля системы у разных брокеров за всё время работы.'
-        : tr('The full history of SmartStrike is in the monthly results on this site: how the system has traded with different brokers since day one.')) + '</p>' +
-      '<a class="btn btn-green" style="width:100%;justify-content:center" href="' + a.href + '" target="_blank" rel="noopener" data-from="monitor-note">' + (ru ? 'Понятно, открыть Myfxbook' : tr('Got it, open Myfxbook')) + '</a></div>';
-    B.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
-    function close() { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 300); }
-    w.querySelector('.exit-x').onclick = close; w.onclick = function (ev) { if (ev.target === w) close(); };
-    var go = w.querySelector('.btn'); go.dataset.ok = '1';
-    go.addEventListener('click', function () { setTimeout(close, 200); });
-  });
+  // 10.12.2026: окно перед Myfxbook убрано вместе с результатами SmartStrike
   // 3. Окно при уходе: компьютер — мышь уходит вверх; телефон — через 40 сек. Раз в 3 дня.
   // Показ считается «popup: exit-offer», клики из окна — с пометкой «| exit».
   var KEY = 'ricExit', guide = B.dataset.guide, ch = B.dataset.ch, chName = B.dataset.chName, free = B.dataset.free;
@@ -244,9 +220,8 @@
       '<div class="kicker">' + (ru ? 'Подождите' : tr('Before you go')) + '</div>' +
       '<h3>' + (ru ? 'Заберите бесплатно' : tr('Grab these for free')) + '</h3>' +
       '<a class="exit-card" href="' + guide + '" download data-from="exit"><b>📘 ' + (ru ? 'Самоучитель по техническому анализу' : tr('Technical analysis guide')) + '</b><span>' + (ru ? 'Бесплатно, без регистрации. Нажмите, и PDF скачается' : tr('Free, no sign-up. Click and the PDF downloads')) + '</span></a>' +
-      // что мы реально даём бесплатно (Игорь, 28.11.2026): самоучитель, 14 дней SmartStrike, 3 дня VIP-сигналов; заявки — нам в Telegram с готовым текстом
-      '<a class="exit-card" href="https://t.me/ricfxa?text=' + encodeURIComponent(ru ? 'Здравствуйте! Пишу с сайта ricforex.com, хочу 14 дней бесплатного теста SmartStrike. ' + code : "Hello! I found you on ricforex.com and I'd like a free 14-day SmartStrike trial. " + code) + '" target="_blank" rel="noopener" data-from="exit"><b>⭐ ' + (ru ? 'SmartStrike: 14 дней бесплатно' : tr('SmartStrike: 14 days free')) + '</b><span>' + (ru ? 'Наши сделки копируются на ваш счёт автоматически. Напишите нам, и мы подключим тест' : tr('Our trades are copied to your account automatically. Message us and we will set up your free trial')) + '</span></a>' +
-      '<a class="exit-card" href="https://t.me/ricfxa?text=' + encodeURIComponent(ru ? 'Здравствуйте! Пишу с сайта ricforex.com, хочу 3 дня бесплатного демо VIP-сигналов по золоту. ' + code : "Hello! I found you on ricforex.com and I'd like a free 3-day trial of VIP gold signals. " + code) + '" target="_blank" rel="noopener" data-from="exit"><b>🥇 ' + (ru ? 'VIP-сигналы по золоту: 3 дня бесплатно' : tr('VIP gold signals: 3 days free')) + '</b><span>' + (ru ? 'Все сигналы по XAUUSD в момент появления. Напишите нам, и мы откроем доступ' : tr('Every gold (XAUUSD) signal as soon as it goes out. Message us and we will give you access')) + '</span></a>' +
+      // что мы реально даём бесплатно (Игорь, 28.11.2026): самоучитель, 3 дня VIP-сигналов (10.12: SmartStrike убран); заявки — нам в Telegram с готовым текстом
+      '<a class="exit-card" href="https://t.me/IgorGorodnichii?text=' + encodeURIComponent(ru ? 'Здравствуйте! Пишу с сайта ricforex.com, хочу 3 дня бесплатного демо VIP-сигналов по золоту. ' + code : "Hello! I found you on ricforex.com and I'd like a free 3-day trial of VIP gold signals. " + code) + '" target="_blank" rel="noopener" data-from="exit"><b>🥇 ' + (ru ? 'VIP-сигналы по золоту: 3 дня бесплатно' : tr('VIP gold signals: 3 days free')) + '</b><span>' + (ru ? 'Все сигналы по XAUUSD в момент появления. Напишите нам, и мы откроем доступ' : tr('Every gold (XAUUSD) signal as soon as it goes out. Message us and we will give you access')) + '</span></a>' +
       '<a class="exit-skip" href="#">' + (ru ? 'Нет, спасибо' : tr('No, thanks')) + '</a></div>';
     B.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
     function close(e) { if (e) e.preventDefault(); w.classList.remove('on'); setTimeout(function () { w.remove(); }, 300); }
