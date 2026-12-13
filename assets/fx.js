@@ -208,7 +208,7 @@
   // 10.12.2026: окно перед Myfxbook убрано вместе с результатами SmartStrike
   // 3. Окно при уходе: компьютер — мышь уходит вверх; телефон — через 40 сек. Раз в 3 дня.
   // Показ считается «popup: exit-offer», клики из окна — с пометкой «| exit».
-  var KEY = 'ricExit', guide = B.dataset.guide, ch = B.dataset.ch, chName = B.dataset.chName, free = B.dataset.free;
+  var KEY = 'ricExit', guide = B.dataset.guide, ch = B.dataset.ch, chName = B.dataset.chName;
   if (!guide) return;
   try { if (Date.now() - (+localStorage.getItem(KEY) || 0) < 3 * 864e5) return; } catch (e) {}
   var shown = false, t0 = Date.now();
@@ -220,8 +220,8 @@
       '<div class="kicker">' + (ru ? 'Подождите' : tr('Before you go')) + '</div>' +
       '<h3>' + (ru ? 'Заберите бесплатно' : tr('Grab these for free')) + '</h3>' +
       '<a class="exit-card" href="' + guide + '" download data-from="exit"><b>📘 ' + (ru ? 'Самоучитель по техническому анализу' : tr('Technical analysis guide')) + '</b><span>' + (ru ? 'Бесплатно, без регистрации. Нажмите, и PDF скачается' : tr('Free, no sign-up. Click and the PDF downloads')) + '</span></a>' +
-      // что мы реально даём бесплатно (Игорь, 28.11.2026): самоучитель, 3 дня VIP-сигналов (10.12: SmartStrike убран); заявки — нам в Telegram с готовым текстом
-      '<a class="exit-card" href="https://t.me/IgorGorodnichii?text=' + encodeURIComponent(ru ? 'Здравствуйте! Пишу с сайта ricforex.com, хочу 3 дня бесплатного демо VIP-сигналов по золоту. ' + code : "Hello! I found you on ricforex.com and I'd like a free 3-day trial of VIP gold signals. " + code) + '" target="_blank" rel="noopener" data-from="exit"><b>🥇 ' + (ru ? 'VIP-сигналы по золоту: 3 дня бесплатно' : tr('VIP gold signals: 3 days free')) + '</b><span>' + (ru ? 'Все сигналы по XAUUSD в момент появления. Напишите нам, и мы откроем доступ' : tr('Every gold (XAUUSD) signal as soon as it goes out. Message us and we will give you access')) + '</span></a>' +
+      // что мы реально даём бесплатно: самоучитель и окна риска Radar (13.12.2026)
+      '<a class="exit-card" href="radar.html" data-from="exit"><b>📡 ' + (ru ? 'Предупреждения о важных новостях' : tr('Alerts before big news')) + '</b><span>' + (ru ? 'Заранее покажем, когда цены могут резко скакнуть. Бесплатно, на сайте и в Telegram' : tr('Know in advance when prices might suddenly jump. Free, on our site and on Telegram')) + '</span></a>' +
       '<a class="exit-skip" href="#">' + (ru ? 'Нет, спасибо' : tr('No, thanks')) + '</a></div>';
     B.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
     function close(e) { if (e) e.preventDefault(); w.classList.remove('on'); setTimeout(function () { w.remove(); }, 300); }

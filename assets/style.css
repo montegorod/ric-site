@@ -101,9 +101,6 @@ details p{color:var(--muted);margin-top:12px;max-width:820px}
 .cta{background:linear-gradient(135deg,#0f2a1c,#0e1a33);border:1px solid var(--line);border-radius:28px;padding:64px;text-align:center}
 .cta .lead{margin:18px auto 32px}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(41,98,255,.15);color:#7fa1ff}
-.signal{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.8}
-.signal b{color:var(--green)}
-.signal .sl{color:var(--red)}
 
 /* подвал */
 footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);font-size:14px}

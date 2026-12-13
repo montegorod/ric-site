@@ -1,10 +1,9 @@
 # Reliable Investments Company (ricforex.com)
 
-> Gold (XAUUSD) trading signals on Telegram (a free channel and a paid VIP channel with a free 3-day trial), live forex news risk windows, a weekly market digest, a broker rating and a free technical analysis guide. Site in Russian, English, Spanish, Portuguese, German, Turkish, Indonesian and Arabic.
+> Free resources for people who trade Forex: live news risk windows (warnings before major economic news, with alerts on Telegram), a weekly market outlook, a rating of brokers we have tested with our own money, and a free technical analysis guide. Site in Russian, English, Spanish, Portuguese, German, Turkish, Indonesian and Arabic.
 
 ## Main pages
 - [Home (EN)](https://ricforex.com/en/index.html) · [Главная (RU)](https://ricforex.com/ru/index.html)
-- [Free gold (XAUUSD) signals on Telegram](https://ricforex.com/en/signals.html) · [RU](https://ricforex.com/ru/signals.html)
 - [Live forex news high-risk windows](https://ricforex.com/en/radar.html) · [RU](https://ricforex.com/ru/radar.html)
 - [Weekly market outlook: gold, dollar, bitcoin](https://ricforex.com/en/digest.html) · [RU](https://ricforex.com/ru/digest.html)
 - [Brokers we tested ourselves](https://ricforex.com/en/brokers.html) · [RU](https://ricforex.com/ru/brokers.html)
@@ -16,7 +15,6 @@
 - [How much can you make with copy trading? An honest calculation and the risks](https://ricforex.com/en/article-copy-trading-income.html) · [RU](https://ricforex.com/ru/article-copy-trading-income.html)
 - [Gold copy trading (XAUUSD): how it works and why gold](https://ricforex.com/en/article-gold-copy-trading.html) · [RU](https://ricforex.com/ru/article-gold-copy-trading.html)
 - [PAMM account, copy trading or a managed account: which to choose](https://ricforex.com/en/article-pamm-vs-copy-trading.html) · [RU](https://ricforex.com/ru/article-pamm-vs-copy-trading.html)
-- [Gold signals or copy trading: which suits you](https://ricforex.com/en/article-signals-vs-copy-trading.html) · [RU](https://ricforex.com/ru/article-signals-vs-copy-trading.html)
 - [Gold trading robot: an EA in your terminal or copy trading — what's the difference](https://ricforex.com/en/article-trading-robot.html) · [RU](https://ricforex.com/ru/article-trading-robot.html)
 - [What a drawdown means for your money — in plain language](https://ricforex.com/en/article-drawdown-for-investors.html) · [RU](https://ricforex.com/ru/article-drawdown-for-investors.html)
 - [Fees from profit only: why it's rare and how to check it](https://ricforex.com/en/article-fee-from-profit-only.html) · [RU](https://ricforex.com/ru/article-fee-from-profit-only.html)
