@@ -417,3 +417,5 @@ html:not([lang=ru]):not([lang=en]) h1{hyphens:auto;overflow-wrap:break-word}
 .tp-bar:hover{background:#1e190c}.tp-bar .tp-name{font-size:21px;font-weight:800;letter-spacing:.3px}.tp-bar .tp-stars{gap:4px}.tp-bar .tp-stars svg{width:26px;height:26px}
 .tp-bar .tp-txt b{font-size:19px}
 @media(max-width:600px){.tp-bar{font-size:15px;gap:6px 12px;padding:10px}.tp-bar .tp-name{font-size:17px}.tp-bar .tp-stars svg{width:21px;height:21px}.tp-bar .tp-go{display:none}}
+/* 13.12.2026: Trustpilot в одной строке с риском дня на главной */
+.promo-row .tp-bar{flex:1 1 auto;border-bottom:0;padding:6px 16px;font-size:15px;gap:6px 12px}.promo-row .tp-bar .tp-name{font-size:17px}.promo-row .tp-bar .tp-stars svg{width:20px;height:20px}.promo-row .tp-bar .tp-txt b{font-size:16px}.promo-row .tp-bar .tp-go{display:none}
