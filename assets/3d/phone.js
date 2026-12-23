@@ -29,6 +29,7 @@ function text(g, s, x, y, size, color = '#f4f6f8', weight = 600, align = 'left')
 }
 
 export default async function (canvas) {
+  const PN = canvas.dataset.product || 'SmartStrike';   // 23.12.2026: тот же телефон на странице Sniper
   await Promise.all([400, 600, 700, 800].map((w) => document.fonts.load(`${w} 30px Jost`, 'Сделка Trade'))).catch(() => {});
   const st = stage(canvas, { fov: 34 });
   const { renderer, scene, camera, render } = st;
@@ -84,7 +85,7 @@ export default async function (canvas) {
     const grad = g.createLinearGradient(0, 100, 80, 180);
     grad.addColorStop(0, '#7dffb8'); grad.addColorStop(1, '#00b85c');
     g.save(); g.translate(54, 120); g.scale(0.78, 0.78); g.fillStyle = grad; R_LOGO.forEach((x) => g.fill(x)); g.restore();
-    text(g, 'SmartStrike', 148, 172, 50, '#f4f6f8', 800);
+    text(g, PN, 148, 172, 50, '#f4f6f8', 800);
     text(g, (EN ? tx('copy trading') : 'копирование сделок'), 148, 212, 27, '#9aa3b2', 400);
     box(g, 598, 133, 130, 50, 25, 'rgba(245,194,66,.16)');
     text(g, (EN ? tx('example') : 'пример'), 663, 168, 27, '#f5c242', 700, 'center');
@@ -114,7 +115,7 @@ export default async function (canvas) {
     dashed(entry, '#7dffb8', (EN ? tx('ENTRY') : 'ВХОД'), smooth(1.5, 2, t) * fade);
     dashed(Math.min(860, entry + 130), '#f23645', (EN ? tx('STOP') : 'СТОП'), smooth(4, 4.5, t) * fade);
 
-    const steps = [[0.4, (EN ? tx('System opened a trade') : 'Система открыла сделку'), 'SmartStrike · BUY XAUUSD'], [1.8, (EN ? tx('Trade copied') : 'Сделка скопирована'), (EN ? tx('to your broker account') : 'на ваш счёт у брокера')], [4.2, (EN ? tx('Stop-loss set') : 'Стоп-лосс установлен'), (EN ? tx('trade risk is limited') : 'риск по сделке ограничен')], [7.2, (EN ? tx('All visible in MetaTrader') : 'Всё видно в MetaTrader'), (EN ? tx('the account stays yours') : 'счёт остаётся вашим')]];
+    const steps = [[0.4, (EN ? tx('System opened a trade') : 'Система открыла сделку'), PN + ' · BUY XAUUSD'], [1.8, (EN ? tx('Trade copied') : 'Сделка скопирована'), (EN ? tx('to your broker account') : 'на ваш счёт у брокера')], [4.2, (EN ? tx('Stop-loss set') : 'Стоп-лосс установлен'), (EN ? tx('trade risk is limited') : 'риск по сделке ограничен')], [7.2, (EN ? tx('All visible in MetaTrader') : 'Всё видно в MetaTrader'), (EN ? tx('the account stays yours') : 'счёт остаётся вашим')]];
     steps.forEach(([at, a, b], i) => {
       const k = smooth(at, at + 0.6, t) * fade, y = 934 + i * 154;
       box(g, 36, y, 708, 134, 32, '#0d141b', '#18232b');

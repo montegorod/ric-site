@@ -121,7 +121,9 @@ export default async function (canvas) {
   scene.add(points(sp, sc, ss));
 
   const hubTag = tag('XAUUSD', 'hub');   // 10.12.2026: SmartStrike приостановлен
-  const tags = [];   // 10.12.2026: подписи «Сделка скопирована» убраны вместе со SmartStrike
+  // 23.12.2026 Игорь: кроме золота на шарике крутятся индексы и биткоин (подпись всплывает, когда дуга долетает до города)
+  const tags = [[13, 'US30'], [23, 'NAS100'], [22, 'US500'], [2, 'GER40'], [0, 'UK100'], [9, 'JPN225'], [8, 'HK50'], [5, 'BTCUSD'], [15, 'BTCUSD'], [20, 'US500']]
+    .map(([i, s]) => ({ i, show: tag(s) }));
   const wp = new THREE.Vector3(), normal = new THREE.Vector3(), toCam = new THREE.Vector3();
   const facing = (v) => {
     wp.copy(v); world.localToWorld(wp);
