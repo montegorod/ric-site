@@ -431,3 +431,24 @@ html,body{overflow-x:clip}
 
 h2.h3{font-size:22px;font-weight:700}
 .card h2.h3{margin:14px 0 8px}
+
+/* 29.12.2026: калькуляторы трейдера (calculators.html) */
+.calc-wrap{max-width:900px;display:grid;gap:28px}
+.calc h2{font-size:26px;margin:0 0 8px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:8px}
+.calc label{display:block;font-size:14px;color:var(--muted);margin:16px 0 6px}
+.calc input,.calc select{width:100%;box-sizing:border-box;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--text);font:inherit;font-size:17px;font-variant-numeric:tabular-nums}
+.calc input:focus,.calc select:focus{outline:none;border-color:var(--green)}
+.calc-hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.calc-more{margin-top:14px;border:0;background:none;padding:0}
+.calc-more summary{font-size:14px;color:var(--muted);cursor:pointer;padding:6px 0}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.calc-r{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.calc-r span{display:block;font-size:13px;color:var(--muted)}
+.calc-r b{display:block;font-size:22px;margin-top:4px;font-variant-numeric:tabular-nums}
+.calc-r.big{border-color:rgba(0,210,106,.5)}.calc-r.big b{color:var(--green);font-size:28px}
+.calc-warn{margin:12px 0 0;color:#ffb020;font-size:14px}
+.calc-how{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.calc-how h3{font-size:16px;margin:0 0 8px}.calc-how p{font-size:15px;color:var(--muted);margin:0 0 8px}
+.calc-foot{font-size:16px}
+@media (max-width:700px){.calc-grid,.calc-out{grid-template-columns:1fr}}
