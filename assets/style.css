@@ -428,3 +428,6 @@ html:not([lang=ru]):not([lang=en]) h1{hyphens:auto;overflow-wrap:break-word}
 html,body{overflow-x:clip}
 /* 23.12.2026: меню не должно уходить за край (кнопка «Написать»); новости/дайджест/брокеры переехали в «Полезное» */
 @media (max-width:1240px) and (min-width:961px){.menu{gap:8px;font-size:12px}.wm{font-size:11px}.contact-wrap .btn{padding:7px 10px;font-size:12px}}
+
+h2.h3{font-size:22px;font-weight:700}
+.card h2.h3{margin:14px 0 8px}
