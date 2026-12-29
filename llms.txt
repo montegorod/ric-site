@@ -3,7 +3,7 @@
 > Free resources for people who trade Forex: live news risk windows (warnings before major economic news, with alerts on Telegram), a weekly market outlook, a rating of brokers we have tested with our own money, and a free technical analysis guide. Site in Russian, English, Spanish, Portuguese, German, Turkish, Indonesian and Arabic.
 
 ## Main pages
-- [Home (EN)](https://ricforex.com/en/index.html) · [Главная (RU)](https://ricforex.com/ru/index.html)
+- [Home (EN)](https://ricforex.com/en/) · [Главная (RU)](https://ricforex.com/ru/)
 - [Live forex news high-risk windows](https://ricforex.com/en/radar.html) · [RU](https://ricforex.com/ru/radar.html)
 - [Weekly market outlook: gold, dollar, bitcoin](https://ricforex.com/en/digest.html) · [RU](https://ricforex.com/ru/digest.html)
 - [Brokers we tested ourselves](https://ricforex.com/en/brokers.html) · [RU](https://ricforex.com/ru/brokers.html)
