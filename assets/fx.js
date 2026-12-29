@@ -146,7 +146,7 @@
   var tgIco = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4ZM9 14.2l9.1-7.6c.4-.4-.1-.5-.6-.2l-10 6.3"/></svg>';
   document.querySelectorAll('a[href="https://t.me/IgorGorodnichii"]').forEach(function (a) {
     a.dataset.txt = a.dataset.msg ? a.dataset.msg + ' ' + code : txt; a.href += '?text=' + encodeURIComponent(a.dataset.txt);
-    if (a.classList.contains('btn') && !a.classList.contains('btn-sm')) a.innerHTML = tgIco + ' ' + a.innerHTML;
+    if (a.classList.contains('btn') && !a.classList.contains('btn-sm') && !a.dataset.waStatic) a.innerHTML = tgIco + ' ' + a.innerHTML;
   });
   // WhatsApp: кнопка рядом с каждой большой кнопкой Telegram, в шапке — выбор из двух
   var wa = B.dataset.wa;
@@ -162,6 +162,9 @@
         a.dataset.menu = '1';
         a.addEventListener('click', function (e) { e.preventDefault(); if (w.classList.toggle('open')) gcEv('menu: contact | ' + P); });
         document.addEventListener('click', function (e) { if (!w.contains(e.target)) w.classList.remove('open'); });
+      } else if (a.dataset.waStatic) {  // 29.12: пара кнопок уже в HTML (build.py static_wa) — только текст сообщения
+        var n = a.nextElementSibling;
+        if (n && n.classList.contains('btn-wa')) n.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(a.dataset.txt);
       } else {
         var b = document.createElement('a'); b.className = 'btn btn-wa'; b.target = '_blank'; b.rel = 'noopener';
         b.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(a.dataset.txt);

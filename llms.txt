@@ -1,6 +1,11 @@
 # Reliable Investments Company (ricforex.com)
 
-> Free resources for people who trade Forex: live news risk windows (warnings before major economic news, with alerts on Telegram), a weekly market outlook, a rating of brokers we have tested with our own money, and a free technical analysis guide. Site in Russian, English, Spanish, Portuguese, German, Turkish, Indonesian and Arabic.
+> Copy trading on gold, indices and Bitcoin: trades from our robots SmartStrike and Sniper are copied to the client's own broker account. The money stays in the client's account, the fee comes only from profit (50% above the previous high, 10% while the account recovers from a drawdown), and there is a 14-day free demo. Trading Forex since 2017. Also free resources: live news risk windows (warnings before major economic news, with alerts on Telegram), a weekly market outlook, a rating of brokers we have tested with our own money, and a free technical analysis guide. Site in Russian, English, Spanish, Portuguese, German, Turkish, Indonesian and Arabic.
+
+## Products
+- [SmartStrike: copy trading on gold, silver, indices and Bitcoin](https://ricforex.com/en/smartstrike.html) · [RU](https://ricforex.com/ru/smartstrike.html) · [Live stats on Myfxbook](https://www.myfxbook.com/portfolio/smartstrike/12380725)
+- [Sniper: gold-only copy trading (XAUUSD)](https://ricforex.com/en/sniper.html) · [RU](https://ricforex.com/ru/sniper.html) · [Live stats on Myfxbook](https://www.myfxbook.com/portfolio/sniper/12380734)
+- [About us](https://ricforex.com/en/about.html) · [RU](https://ricforex.com/ru/about.html)
 
 ## Main pages
 - [Home (EN)](https://ricforex.com/en/) · [Главная (RU)](https://ricforex.com/ru/)
